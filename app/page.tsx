@@ -1,11 +1,9 @@
 import { site } from "@/data/site";
 import { projectCatalog } from "@/data/project-catalog";
-import { Loader } from "@/components/loader";
-import HeroScene from "@/components/hero-scene";
+import { BambooHero } from "@/components/bamboo-hero";
 import KoiPondScene from "@/components/koi-pond-lazy";
 import { FeaturedGate } from "@/components/featured-gate";
 import { KoiLotusFrame } from "@/components/fg-lotus-layer";
-import { RoofTransition } from "@/components/roof-transition";
 import { KoiHowOverlay } from "@/components/koi-how-overlay";
 
 export default function Home() {
@@ -13,27 +11,8 @@ export default function Home() {
 
   return (
     <>
-      <Loader />
+      <BambooHero lite={liteScenesEnabled} />
 
-      <HeroScene
-        liteMode={liteScenesEnabled}
-        mobileBgUrl="/media/home/hero-mobile-bg.png"
-        heroWord1={site.greeting[0]}
-        heroWord2={site.greeting[1]}
-        heroWord3={site.greeting[2]}
-        heroSubtitle={site.heroSub}
-        quoteLine={site.brandCorner.zh}
-        scrollHint={site.scrollHint}
-        page2Title={site.brandmark}
-        page2Subtitle={site.blackPage.body}
-        photoUrl="/media/shared/portrait.jpg"
-      />
-
-      <RoofTransition />
-
-      {/* Selected Work — the moon gate: an editorial index whose preview is
-          framed in a round opening in the white garden wall beneath the eaves.
-          Replaces the earlier moon-dial selector. */}
       <div id="featured" style={{ backgroundColor: "#020305" }}>
         <FeaturedGate
           projects={projectCatalog.all}
