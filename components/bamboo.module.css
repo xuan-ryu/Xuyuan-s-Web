@@ -1,0 +1,151 @@
+.stage {
+  position: relative;
+}
+.stage:has(canvas:not([hidden])) {
+  height: calc(max(100svh, 350px) + 155svh);
+}
+.hero {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 350px;
+  overflow: hidden;
+  color: #161616;
+  background: #e5e5e5;
+}
+.art,
+.glass,
+.art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.glass {
+  display: grid;
+  grid-template-columns: 31.7fr 38fr 15.8fr 14.5fr;
+  background: #dedede url(/media/home/bamboo.webp) center/cover no-repeat;
+  background-blend-mode: multiply;
+}
+.glass i {
+  background: linear-gradient(105deg, #eeeeee75, #d9d9d95c);
+  box-shadow: inset 1px 0 #fff5;
+  position: relative;
+  --frost: 1.74vw;
+}
+.glass i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--frost));
+  mask-image: linear-gradient(to bottom, #0009, #000 83%);
+}
+.glass i:nth-child(2) {
+  --frost: 0.54vw;
+}
+.glass i:nth-child(3) {
+  --frost: 1.34vw;
+}
+.glass i:nth-child(4) {
+  --frost: 0.2vw;
+}
+.title {
+  position: absolute;
+  opacity: var(--name-opacity, 1);
+  left: 6.1%;
+  bottom: 12%;
+}
+.title h1 {
+  font:
+    300 4.6vw/1.05 "Murecho",
+    var(--font-text);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.work,
+.pause {
+  position: absolute;
+  bottom: max(3.7svh, 16px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.work {
+  left: calc(6.1% - 14px);
+}
+.pause {
+  right: max(2vw, 14px);
+}
+.work svg,
+.pause svg {
+  transition: transform 0.35s;
+}
+.work:hover svg {
+  transform: translateY(4px);
+}
+.pause:hover svg {
+  transform: scale(1.18);
+}
+@media (max-aspect-ratio: 1/1) {
+  .title {
+    bottom: 15%;
+  }
+  .title h1 {
+    font-size: 9vw;
+  }
+  .glass {
+    background-size: 278% 100%;
+    background-position: 60.4% 50%;
+  }
+  .glass i::before {
+    backdrop-filter: blur(calc(var(--frost) * 2.5));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work svg,
+  .pause svg {
+    transition: none;
+  }
+}
+@media (max-height: 560px) {
+  .title {
+    bottom: 19%;
+  }
+  .work,
+  .pause {
+    bottom: 8px;
+  }
+}
+
+.hits {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.hits path,
+.bird {
+  cursor: grab;
+  touch-action: none;
+}
+.bird {
+  position: absolute;
+  left: -42px;
+  top: -67px;
+  transform-origin: 42px 67px;
+  width: 78px;
+  height: 67px;
+  display: none;
+  pointer-events: none;
+  overflow: visible;
+}
+.title {
+  pointer-events: none;
+}
